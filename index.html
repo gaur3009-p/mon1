@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Skin & Medicine Clinic | Dr. Monika Mittal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:#F5F0E8;--charcoal:#1A1A1A;--sage:#6B8F71;--gold:#B89A5A;
+    --warm-white:#FAF7F2;--muted:#7A7468;--border:#DDD5C8;
+    --dark-bg:#1C2420;--alt:#F0EBE1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+  body{background:var(--warm-white);font-family:'Jost',sans-serif;color:var(--charcoal);overflow-x:hidden;}
+  .topbar{background:var(--dark-bg);color:#aaa;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:center;padding:9px 60px;}
+  .topbar a{color:var(--gold);text-decoration:none;}
+  nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:20px 60px;background:rgba(250,247,242,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);box-shadow:0 2px 20px rgba(0,0,0,.04);}
+  .nav-logo{text-decoration:none;}
+  .nav-logo-main{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;color:var(--charcoal);display:block;letter-spacing:.03em;}
+  .nav-logo-sub{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:block;margin-top:2px;}
+  .nav-links{display:flex;gap:32px;list-style:none;}
+  .nav-links a{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s;font-weight:500;}
+  .nav-links a:hover{color:var(--charcoal);}
+  .nav-cta{background:var(--sage);color:#fff;padding:11px 28px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer;transition:background .3s;font-family:'Jost',sans-serif;font-weight:500;}
+  .nav-cta:hover{background:var(--dark-bg);}
+  .hero{min-height:92vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+  .hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 70px 80px 80px;animation:fadeUp .9s ease both;}
+  .eyebrow{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:22px;font-weight:500;}
+  h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,4vw,4.2rem);font-weight:300;line-height:1.18;color:var(--charcoal);margin-bottom:28px;}
+  h1 em{font-style:italic;color:var(--sage);}
+  .hero-desc{font-size:1rem;line-height:1.78;color:var(--muted);max-width:420px;margin-bottom:44px;font-weight:300;}
+  .btns{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-p{background:var(--dark-bg);color:#fff;padding:14px 36px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;transition:background .3s;}
+  .btn-p:hover{background:var(--sage);}
+  .btn-o{background:transparent;color:var(--charcoal);padding:13px 36px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--border);cursor:pointer;font-family:'Jost',sans-serif;font-weight:500;transition:all .3s;}
+  .btn-o:hover{border-color:var(--sage);color:var(--sage);}
+  .hero-right{background:linear-gradient(135deg,#2C4A3E 0%,#1C3028 40%,#0F1F18 100%);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;animation:fadeIn 1.2s ease both;}
+  .hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(107,143,113,.18) 0%,transparent 70%);}
+  .hero-inner{text-align:center;padding:60px;color:#fff;z-index:2;position:relative;}
+  .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  .stat-num{font-family:'Cormorant Garamond',serif;font-size:3.4rem;font-weight:300;color:var(--gold);line-height:1;}
+  .stat-lbl{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:8px;}
+  .ornament{width:120px;height:1px;background:var(--gold);opacity:.4;margin:40px auto;}
+  .section-approach{padding:100px 80px;background:var(--dark-bg);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .sec-lbl{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+  h2{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;line-height:1.25;margin-bottom:28px;}
+  h2 em{font-style:italic;color:var(--sage);}
+  .approach-txt{font-size:.95rem;line-height:1.85;color:rgba(255,255,255,.65);margin-bottom:20px;font-weight:300;}
+  .cards-col{display:flex;flex-direction:column;gap:28px;}
+  .acard{border-left:2px solid var(--gold);padding:24px 28px;background:rgba(255,255,255,.04);}
+  .acard h4{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin-bottom:10px;font-weight:400;}
+  .acard p{font-size:.88rem;color:rgba(255,255,255,.6);line-height:1.7;font-weight:300;}
+  .section-services{padding:100px 80px;background:var(--cream);}
+  .sec-hdr{text-align:center;margin-bottom:60px;}
+  .sec-hdr h2{font-size:2.6rem;}
+  .srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+  .srv{background:var(--warm-white);padding:44px 36px;transition:transform .3s,box-shadow .3s;cursor:pointer;border-bottom:3px solid transparent;}
+  .srv:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(0,0,0,.08);border-bottom-color:var(--sage);}
+  .srv-ico{font-size:1.8rem;margin-bottom:20px;}
+  .srv h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:12px;font-weight:400;}
+  .srv p{font-size:.87rem;color:var(--muted);line-height:1.75;font-weight:300;}
+  .srv-lnk{display:inline-block;margin-top:20px;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);font-weight:500;border-bottom:1px solid var(--sage);padding-bottom:2px;}
+  .section-team{padding:100px 80px;background:var(--warm-white);text-align:center;}
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px;text-align:left;}
+  .tcard{background:var(--cream);padding:36px;}
+  .tcard-top{height:200px;background:linear-gradient(135deg,var(--dark-bg),#2C4A3E);margin:-36px -36px 24px;display:flex;align-items:center;justify-content:center;}
+  .tavatar{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:2rem;}
+  .tname{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;margin-bottom:6px;}
+  .ttitle{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .tbio{font-size:.87rem;color:var(--muted);line-height:1.7;font-weight:300;}
+  .section-testimonials{padding:100px 80px;background:var(--dark-bg);color:#fff;text-align:center;}
+  .section-testimonials .sec-lbl{color:var(--gold);}
+  .section-testimonials h2{color:#fff;margin-bottom:60px;}
+  .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;}
+  .tstcard{background:rgba(255,255,255,.05);padding:40px;text-align:left;border-top:2px solid var(--gold);}
+  .stars{color:var(--gold);font-size:.9rem;margin-bottom:20px;letter-spacing:3px;}
+  .tquote{font-family:'Cormorant Garamond',serif;font-size:1.15rem;line-height:1.75;color:rgba(255,255,255,.85);margin-bottom:24px;font-style:italic;font-weight:300;}
+  .tauthor{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);}
+  .section-contact{padding:100px 80px;background:var(--alt);display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+  .contact-l p{font-size:.95rem;color:var(--muted);line-height:1.8;margin-bottom:36px;font-weight:300;}
+  .cinfo{display:flex;flex-direction:column;gap:20px;}
+  .citem{display:flex;gap:16px;align-items:flex-start;}
+  .cico{font-size:1.1rem;color:var(--sage);margin-top:2px;}
+  .clbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px;}
+  .cval{font-size:.92rem;color:var(--charcoal);}
+  .cform{display:flex;flex-direction:column;gap:16px;}
+  .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .fgrp{display:flex;flex-direction:column;gap:6px;}
+  .fgrp label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+  .fgrp input,.fgrp select,.fgrp textarea{border:1px solid var(--border);background:var(--warm-white);padding:12px 16px;font-family:'Jost',sans-serif;font-size:.9rem;color:var(--charcoal);outline:none;transition:border-color .25s;}
+  .fgrp input:focus,.fgrp select:focus,.fgrp textarea:focus{border-color:var(--sage);}
+  .fgrp textarea{resize:vertical;min-height:100px;}
+  footer{background:#0E1510;color:rgba(255,255,255,.5);padding:60px 80px 36px;}
+  .ftop{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:56px;}
+  .fbrand{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;color:#fff;margin-bottom:6px;}
+  .ftag{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;}
+  .fdesc{font-size:.85rem;line-height:1.8;max-width:280px;font-weight:300;}
+  .fcol h5{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:20px;font-weight:500;}
+  .fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .fcol ul li a{font-size:.85rem;color:rgba(255,255,255,.45);text-decoration:none;transition:color .2s;font-weight:300;}
+  .fcol ul li a:hover{color:var(--gold);}
+  .fbot{border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;justify-content:space-between;font-size:.78rem;}
+  .fbot a{color:rgba(255,255,255,.3);text-decoration:none;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>S.C.O. 250, Opp. Canara Bank, Sector 44-C, Chandigarh</span>
+  <span>Mon–Sat: 10:00 AM – 7:00 PM &nbsp;|&nbsp; <a href="#">+91-172-261-0101</a> &nbsp;|&nbsp; Walk-Ins Welcome</span>
+</div>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-main">Advanced Skin &amp; Medicine Clinic</span>
+    <span class="nav-logo-sub">Dr. Monika Mittal · Chandigarh</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#approach">Our Approach</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Book Appointment</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Chandigarh's Premier Skin &amp; Medicine Clinic</div>
+    <h1>Exceptional Skin Care,<br><em>Personalised</em><br>for You</h1>
+    <p class="hero-desc">Under Dr. Monika Mittal's expert guidance — with over 30 years of distinguished practice — we deliver comprehensive dermatology, cosmetology, and pediatric skin care in a refined, patient-first environment.</p>
+    <div class="btns">
+      <button class="btn-p">Schedule a Consultation</button>
+      <button class="btn-o">Explore Services</button>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-inner">
+      <div class="stat-grid">
+        <div><div class="stat-num">30+</div><div class="stat-lbl">Years Experience</div></div>
+        <div><div class="stat-num">15K+</div><div class="stat-lbl">Patients Treated</div></div>
+        <div><div class="stat-num">95%</div><div class="stat-lbl">Satisfaction Rate</div></div>
+        <div><div class="stat-num">20+</div><div class="stat-lbl">Treatments Offered</div></div>
+      </div>
+      <div class="ornament"></div>
+      <p style="font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.4)">MBBS · MD Dermatology · IMA Member</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-approach" id="approach">
+  <div>
+    <div class="sec-lbl">The Clinic Philosophy</div>
+    <h2>Where Science Meets<br><em>Genuine Care</em></h2>
+    <p class="approach-txt">At Advanced Skin &amp; Medicine Clinic, we believe every patient deserves more than a prescription. Dr. Mittal's approach blends clinical excellence with warmth — understanding the root cause of your condition and crafting a treatment that fits your life.</p>
+    <p class="approach-txt">Affiliated with the Indian Medical Association and Cosmetology Society of India, we uphold the highest standards of dermatological care for all ages.</p>
+    <button class="btn-p" style="margin-top:20px">Learn Our Approach</button>
+  </div>
+  <div class="cards-col">
+    <div class="acard"><h4>Root-Cause Diagnosis</h4><p>We don't treat symptoms in isolation. Our comprehensive evaluation identifies underlying causes for lasting, meaningful results.</p></div>
+    <div class="acard"><h4>Personalised Treatment Plans</h4><p>Every skin type is unique. We craft protocols tailored to your specific condition, lifestyle, and long-term goals.</p></div>
+    <div class="acard"><h4>Cutting-Edge Technology</h4><p>From fractional lasers to advanced peels, we continuously invest in the latest dermatological innovations.</p></div>
+    <div class="acard"><h4>Ongoing Support</h4><p>Our relationship doesn't end at discharge — follow-up care and guidance are integral to every treatment journey.</p></div>
+  </div>
+</section>
+
+<section class="section-services" id="services">
+  <div class="sec-hdr">
+    <div class="sec-lbl">What We Offer</div>
+    <h2>Our <em>Treatments</em> &amp; Services</h2>
+  </div>
+  <div class="srv-grid">
+    <div class="srv"><div class="srv-ico">✦</div><h3>Acne &amp; Scar Treatment</h3><p>Comprehensive acne management from active breakouts through scar revision, using medical-grade therapies and advanced lasers.</p><span class="srv-lnk">Learn More →</span></div>
+    <div class="srv"><div class="srv-ico">✦</div><h3>Laser Resurfacing</h3><p>Fractional and ND-YAG laser treatments to rejuvenate skin texture, reduce pigmentation, and restore radiance.</p><span class="srv-lnk">Learn More →</span></div>
+    <div class="srv"><div class="srv-ico">✦</div><h3>Anti-Ageing &amp; Aesthetics</h3><p>Non-surgical facelifts, Botox, fillers, and bespoke anti-ageing protocols designed to restore confidence naturally.</p><span class="srv-lnk">Learn More →</span></div>
+    <div class="srv"><div class="srv-ico">✦</div><h3>Hair Loss Treatment</h3><p>Advanced trichology including PRP therapy, mesotherapy, and medically-guided hair restoration programmes.</p><span class="srv-lnk">Learn More →</span></div>
+    <div class="srv"><div class="srv-ico">✦</div><h3>Pediatric Dermatology</h3><p>Gentle, expert care for children's skin conditions — eczema, psoriasis, rashes — in a child-friendly environment.</p><span class="srv-lnk">Learn More →</span></div>
+    <div class="srv"><div class="srv-ico">✦</div><h3>Chemical Peels &amp; Polishing</h3><p>Customised chemical peel treatments and microdermabrasion to refresh, brighten, and resurface your complexion.</p><span class="srv-lnk">Learn More →</span></div>
+  </div>
+</section>
+
+<section class="section-team" id="team">
+  <div class="sec-lbl">Meet the Experts</div>
+  <h2>Our <em>Clinical</em> Team</h2>
+  <div class="team-grid">
+    <div class="tcard"><div class="tcard-top"><div class="tavatar">👩‍⚕️</div></div><div class="tname">Dr. Monika Mittal</div><div class="ttitle">Founder &amp; Senior Dermatologist</div><div class="tbio">MBBS, MD Dermatology, Venereology &amp; Leprosy. 30+ years of distinguished practice. Specialist in general and pediatric dermatology, cosmetology, and laser treatments. Member, IMA &amp; Cosmetology Society of India.</div></div>
+    <div class="tcard"><div class="tcard-top"><div class="tavatar">👨‍⚕️</div></div><div class="tname">Dr. Puneet Mittal</div><div class="ttitle">Dermatologist &amp; Cosmetologist</div><div class="tbio">Specialising in advanced aesthetic procedures, laser therapy, and skin rejuvenation. Brings a modern, evidence-based approach to complement the clinic's comprehensive care.</div></div>
+    <div class="tcard"><div class="tcard-top"><div class="tavatar">👩‍💼</div></div><div class="tname">Clinical Care Team</div><div class="ttitle">Nursing &amp; Support Staff</div><div class="tbio">Our trained nursing and patient-care coordinators ensure a smooth, reassuring experience at every touchpoint — from your first call to post-treatment follow-up.</div></div>
+  </div>
+</section>
+
+<section class="section-testimonials" id="stories">
+  <div class="sec-lbl">Patient Stories</div>
+  <h2>What Our <em>Patients</em> Say</h2>
+  <div class="tgrid">
+    <div class="tstcard"><div class="stars">★★★★★</div><div class="tquote">"I was going through severe acne. Dr. Mittal suggested lifestyle changes and medicine. I could see results within a week. Her approach is incredibly positive and friendly."</div><div class="tauthor">— Verified Practo Patient</div></div>
+    <div class="tstcard"><div class="stars">★★★★★</div><div class="tquote">"My baby was very critical. Dr. Mittal even picked up my call at 5 AM and guided me through the night. Experienced, soft, and genuinely caring — highly recommended."</div><div class="tauthor">— Verified Lybrate Patient</div></div>
+    <div class="tstcard"><div class="stars">★★★★★</div><div class="tquote">"The results from my laser treatment have been remarkable. The clinic is immaculate, staff professional, and Dr. Mittal is simply the best dermatologist in Chandigarh."</div><div class="tauthor">— Verified Patient, Sector 44</div></div>
+  </div>
+</section>
+
+<section class="section-contact" id="contact">
+  <div class="contact-l">
+    <div class="sec-lbl">Get in Touch</div>
+    <h2 style="font-size:2.4rem;margin-bottom:20px">Book Your <em>Consultation</em></h2>
+    <p>Ready to begin your skin care journey? Reach out to schedule your appointment with Dr. Monika Mittal. We are here to help.</p>
+    <div class="cinfo">
+      <div class="citem"><div class="cico">📍</div><div><div class="clbl">Address</div><div class="cval">S.C.O. 250, Opp. Canara Bank, Sector 44-C,<br>Near FX Gym, Chandigarh</div></div></div>
+      <div class="citem"><div class="cico">🕐</div><div><div class="clbl">Hours</div><div class="cval">Mon – Sat: 10:00 AM – 7:00 PM</div></div></div>
+      <div class="citem"><div class="cico">📞</div><div><div class="clbl">Book Via</div><div class="cval">Practo · Lybrate · Clinic Helpline</div></div></div>
+    </div>
+  </div>
+  <div class="cform">
+    <div class="frow"><div class="fgrp"><label>First Name</label><input type="text" placeholder="Anjali"></div><div class="fgrp"><label>Last Name</label><input type="text" placeholder="Sharma"></div></div>
+    <div class="fgrp"><label>Phone</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+    <div class="fgrp"><label>Service</label><select><option>Acne / Scar Treatment</option><option>Laser Resurfacing</option><option>Anti-Ageing</option><option>Hair Loss</option><option>Pediatric Dermatology</option><option>General Consultation</option></select></div>
+    <div class="fgrp"><label>Message</label><textarea placeholder="Please share details about your concern…"></textarea></div>
+    <button class="btn-p" style="width:100%;padding:16px">Request Appointment</button>
+  </div>
+</section>
+
+<footer>
+  <div class="ftop">
+    <div><div class="fbrand">Advanced Skin &amp; Medicine Clinic</div><div class="ftag">Dr. Monika Mittal · Chandigarh</div><div class="fdesc">Providing trusted, comprehensive dermatological care to Chandigarh for over three decades. Personalised, evidence-based, and always patient-first.</div></div>
+    <div class="fcol"><h5>Services</h5><ul><li><a href="#">Acne Treatment</a></li><li><a href="#">Laser Therapy</a></li><li><a href="#">Anti-Ageing</a></li><li><a href="#">Hair Treatments</a></li><li><a href="#">Pediatric Skin</a></li></ul></div>
+    <div class="fcol"><h5>Clinic</h5><ul><li><a href="#">About Dr. Mittal</a></li><li><a href="#">Our Approach</a></li><li><a href="#">Patient Stories</a></li><li><a href="#">Membership</a></li><li><a href="#">Careers</a></li></ul></div>
+    <div class="fcol"><h5>Connect</h5><ul><li><a href="#">Book via Practo</a></li><li><a href="#">Book via Lybrate</a></li><li><a href="#">WhatsApp Clinic</a></li><li><a href="#">Directions</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2025 Advanced Skin &amp; Medicine Clinic · Demo Website</span><span><a href="#">Privacy</a> · <a href="#">Terms</a></span></div>
+</footer>
+</body>
+</html>
